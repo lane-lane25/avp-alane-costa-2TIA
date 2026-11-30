@@ -51,6 +51,7 @@ export async function login(req, res) {
 
   res.json({
     message: "Login efetuado com sucesso.",
+    token: process.env.TOKEN_SECRETO,
     usuario: {
       id: usuario.id,
       nome: usuario.nome,
