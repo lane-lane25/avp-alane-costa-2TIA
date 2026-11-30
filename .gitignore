@@ -1,3 +1,11 @@
-/node_modules
-.env
-/generated/prisma
+# Dependências
+**/node_modules/
+
+# Variáveis de ambiente
+**/.env
+
+# Arquivos gerados pelo Prisma
+**/generated/prisma/
+
+# Build do frontend
+/frontend/dist/

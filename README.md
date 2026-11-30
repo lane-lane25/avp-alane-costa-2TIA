@@ -2,43 +2,52 @@
 
 Aplicação acadêmica de gerenciamento de livros, desenvolvida com Node.js, Express, Prisma, MariaDB e React.
 
-## Estrutura atual
+## Estrutura do projeto
 
 ```
 avp-alane-costa-2TIA/
-├── frontend/                 # Interface React + Vite
+├── backend/
+│   ├── prisma/                 # Schema e migrations
 │   ├── src/
-│   │   ├── components/       # Formulário de acesso e gerenciamento de livros
-│   │   ├── api.js            # Comunicação com a API
-│   │   ├── App.jsx           # Componente principal
-│   │   └── main.jsx          # Inicialização do React
+│   │   ├── config/             # Prisma e Swagger
+│   │   ├── controllers/        # Regras das requisições
+│   │   ├── middlewares/        # Verificação do token
+│   │   ├── models/             # Operações com Prisma
+│   │   └── routes/             # Rotas da API
+│   ├── .env.example
+│   ├── package.json
+│   ├── prisma7.config.ts
+│   └── server.js
+├── frontend/
+│   ├── src/
+│   │   ├── components/         # Login, cadastro e gerenciamento de livros
+│   │   ├── api.js              # Comunicação com a API
+│   │   ├── App.jsx
+│   │   └── main.jsx
 │   ├── .env.example
 │   └── package.json
-├── prisma/                   # Schema e migrations do banco
-├── src/
-│   ├── config/               # Prisma e Swagger
-│   ├── controllers/          # Regras das requisições
-│   ├── middlewares/          # Verificação do token fixo
-│   ├── models/               # Operações com Prisma
-│   └── routes/               # Endpoints da API
-├── server.js                 # Inicialização do backend
-├── package.json
-└── prisma7.config.ts
+├── .gitignore
+└── README.md
 ```
 
-> Neste momento, o backend permanece na raiz do repositório e o frontend está separado na pasta `frontend`. Isso evita mover os arquivos do backend durante a preparação da avaliação.
+## Tecnologias
+
+**Backend:** Node.js, Express, Prisma ORM, MariaDB (XAMPP), bcrypt e Swagger.
+
+**Frontend:** React e Vite.
 
 ## Requisitos
 
 - Node.js instalado.
-- XAMPP instalado e com o serviço MySQL/MariaDB iniciado.
-- Um banco de dados chamado `biblioteca`.
+- XAMPP instalado, com o serviço MySQL/MariaDB iniciado.
+- Um banco de dados chamado `biblioteca`, criado pelo phpMyAdmin.
 
-## Configurar o backend
+## Configurar e executar o backend
 
-Na raiz do projeto, crie o arquivo local `.env` copiando o exemplo:
+Abra um terminal na raiz do repositório e entre na pasta do backend:
 
 ```powershell
+cd backend
 Copy-Item .env.example .env
 ```
 
@@ -49,7 +58,7 @@ DATABASE_URL="mysql://root:@127.0.0.1:3306/biblioteca"
 TOKEN_SECRETO="biblioteca-token-local"
 ```
 
-Crie o banco `biblioteca` pelo phpMyAdmin e, na raiz do projeto, execute:
+Instale as dependências, gere o Prisma Client, aplique as migrations e inicie a API:
 
 ```powershell
 npm.cmd install
@@ -61,9 +70,11 @@ npm.cmd run dev
 Backend: http://localhost:3000  
 Swagger: http://localhost:3000/api-docs
 
-## Configurar o frontend
+Mantenha esse terminal aberto enquanto usa a aplicação.
 
-Abra um segundo terminal do VS Code e execute:
+## Configurar e executar o frontend
+
+Abra um segundo terminal na raiz do repositório:
 
 ```powershell
 cd frontend
@@ -73,8 +84,6 @@ npm.cmd run dev
 ```
 
 Frontend: http://localhost:5173
-
-Para parar qualquer servidor, pressione `Ctrl + C` no terminal correspondente.
 
 ## Rotas da API
 
@@ -88,23 +97,23 @@ Para parar qualquer servidor, pressione `Ctrl + C` no terminal correspondente.
 | PATCH | `/livros/:id` | Atualizar parcialmente um livro |
 | DELETE | `/livros/:id` | Excluir livro |
 
-## Como funciona a interface
+## Como a interface funciona
 
 - `AuthForm.jsx`: alterna entre cadastro e login.
-- `BooksManager.jsx`: controla o formulário, a listagem, a edição e a exclusão de livros.
-- `api.js`: envia as requisições HTTP para o backend.
-- `App.jsx`: controla a sessão e apresenta a tela da biblioteca.
+- `BooksManager.jsx`: controla formulário, listagem, edição e exclusão dos livros.
+- `api.js`: envia requisições HTTP para o backend.
+- `App.jsx`: controla a sessão e apresenta o painel da biblioteca.
 
-O frontend usa `useState` para controlar formulários, mensagens, carregamento e livros exibidos. Usa `useEffect` para consultar os livros quando o painel é aberto ou atualizado.
+O frontend utiliza `useState` para controlar formulários, mensagens, carregamento e livros exibidos. Utiliza `useEffect` para buscar os livros quando o painel é aberto ou atualizado.
 
-## Observação sobre a autenticação desta versão
+## Observação sobre a autenticação
 
-Esta versão acompanha o estágio didático atual do projeto: após validar o e-mail e a senha com bcrypt, a API devolve o valor de `TOKEN_SECRETO` configurado no backend. O middleware compara esse valor com o cabeçalho `Authorization: Bearer ...`.
+Esta versão acompanha o estágio didático atual do projeto: após validar e-mail e senha com bcrypt, a API devolve o valor de `TOKEN_SECRETO` configurado no backend. O middleware compara esse valor com o cabeçalho `Authorization: Bearer ...`.
 
-**Esse token fixo não é um JWT e não deve ser usado como autenticação de aplicações reais.** Ele foi mantido apenas para acompanhar o mecanismo simplificado usado nas aulas. A implementação de JWT fica fora desta versão.
+**Esse token fixo não é um JWT e não deve ser usado como autenticação de aplicações reais.** Ele foi mantido para acompanhar o mecanismo simplificado trabalhado nas aulas. A implementação de JWT permanece fora desta versão.
 
-## Segurança e arquivos locais
+## Segurança
 
-- Não publique o arquivo `.env`.
-- O arquivo `.env.example` contém apenas valores ilustrativos.
+- Não publique os arquivos `.env`.
+- Os arquivos `.env.example` contêm valores ilustrativos.
 - Não compartilhe senhas ou tokens em capturas de tela.
