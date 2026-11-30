@@ -46,3 +46,14 @@ a {
   color: #fff;
   background: #315d7a;
 }
+
+
+:root {
+  color: #39434d;
+  background: #f7f1e9;
+}
+
+::selection {
+  color: #fff;
+  background: #7895aa;
+}
