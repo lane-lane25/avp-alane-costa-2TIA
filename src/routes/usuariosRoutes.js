@@ -35,7 +35,7 @@ router.post("/", cadastrarUsuario);
  *   post:
  *     tags:
  *       - Usuários
- *     summary: Realiza login
+ *     summary: Realiza login e retorna o token de acesso local
  *     requestBody:
  *       required: true
  *       content:
@@ -46,6 +46,15 @@ router.post("/", cadastrarUsuario);
  *     responses:
  *       200:
  *         description: Login efetuado com sucesso
+ *         content:
+ *           application/json:
+ *             example:
+ *               message: Login efetuado com sucesso.
+ *               token: biblioteca-token-local
+ *               usuario:
+ *                 id: identificador-gerado
+ *                 nome: Ana Souza
+ *                 email: ana@email.com
  *       400:
  *         description: Email ou senha não informados
  *       401:
