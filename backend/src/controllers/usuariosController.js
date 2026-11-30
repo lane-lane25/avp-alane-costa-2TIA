@@ -12,16 +12,26 @@ export async function cadastrarUsuario(req, res) {
 
   const senhaHash = await bcrypt.hash(senha, 10);
 
-  const novoUsuario = await usuariosModel.cadastrarUsuario({
-    nome,
-    email,
-    senhaHash
-  });
+  try {
+    const novoUsuario = await usuariosModel.cadastrarUsuario({
+      nome,
+      email,
+      senhaHash
+    });
 
-  res.status(201).json({
-    message: "Usuário cadastrado com sucesso",
-    usuario: novoUsuario
-  });
+    return res.status(201).json({
+      message: "Usuário cadastrado com sucesso",
+      usuario: novoUsuario
+    });
+  } catch (erro) {
+    if (erro?.code === "P2002") {
+      return res.status(409).json({
+        message: "Este email já está cadastrado. Utilize outro email."
+      });
+    }
+
+    throw erro;
+  }
 }
 
 export async function login(req, res) {
