@@ -53,6 +53,34 @@ router.get("/:id", buscarLivro);
  *     summary: Cadastra um livro
  *     security:
  *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - titulo
+ *               - autor
+ *               - anoPublicacao
+ *               - genero
+ *               - disponivel
+ *             properties:
+ *               titulo:
+ *                 type: string
+ *                 example: O Pequeno Príncipe
+ *               autor:
+ *                 type: string
+ *                 example: Antoine de Saint-Exupéry
+ *               anoPublicacao:
+ *                 type: integer
+ *                 example: 1943
+ *               genero:
+ *                 type: string
+ *                 example: Literatura
+ *               disponivel:
+ *                 type: boolean
+ *                 example: true
  *     responses:
  *       201:
  *         description: Livro cadastrado com sucesso
@@ -78,6 +106,28 @@ router.post("/", autenticar, cadastrarLivro);
  *         required: true
  *         schema:
  *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               titulo:
+ *                 type: string
+ *                 example: O Pequeno Príncipe
+ *               autor:
+ *                 type: string
+ *                 example: Antoine de Saint-Exupéry
+ *               anoPublicacao:
+ *                 type: integer
+ *                 example: 1943
+ *               genero:
+ *                 type: string
+ *                 example: Literatura
+ *               disponivel:
+ *                 type: boolean
+ *                 example: false
  *     responses:
  *       200:
  *         description: Livro atualizado
