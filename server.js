@@ -10,6 +10,29 @@ import usuariosRoutes from "./src/routes/usuariosRoutes.js";
 const app = express();
 const port = process.env.PORT || 3000;
 
+const origensPermitidas = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173"
+];
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (origin && origensPermitidas.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
