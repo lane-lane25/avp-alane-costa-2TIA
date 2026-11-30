@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AuthForm from "./components/AuthForm.jsx";
 import BooksManager from "./components/BooksManager.jsx";
+import { cadastrarUsuario, fazerLogin } from "./api.js";
 import "./App.css";
 
 function lerSessao() {
@@ -23,7 +24,7 @@ export default function App() {
   const [feedback, setFeedback] = useState("");
 
   async function entrar(credenciais) {
-    const resposta = await (await import("./api.js")).fazerLogin(credenciais);
+    const resposta = await fazerLogin(credenciais);
 
     if (!resposta.token) {
       throw new Error("O login foi aceito, mas a API não retornou o token de acesso.");
@@ -41,8 +42,7 @@ export default function App() {
   }
 
   async function cadastrar(dados) {
-    const api = await import("./api.js");
-    return api.cadastrarUsuario(dados);
+    return cadastrarUsuario(dados);
   }
 
   function sair(mensagem = "Você saiu da sua conta.") {
